@@ -41,12 +41,12 @@ Jam toko sudah diatur ke WIB.
 
 ## 4. Isi data awal
 
-1. Masuk sebagai pemilik. Beranda menampilkan langkah yang perlu dikerjakan.
-2. **Data > Impor**: masukkan laporan penjualan dari kasir lama. Daftar produk ikut terbuat.
+1. Masuk sebagai pemilik. Beranda menampilkan langkah yang perlu dikerjakan. Di HP, menu Pegawai dan Pengaturan ada di **Lainnya**.
+2. **Pengaturan > Impor**: masukkan laporan penjualan dari kasir lama. Daftar produk ikut terbuat.
 3. **Stok**: periksa satuan (kg atau pcs), isi harga beli, harga jual, dan barcode.
 4. **Stok > Catat stok > Hitung fisik (opname)** untuk tiap barang, setelah toko tutup.
-5. **Data > Toko dan struk**: isi alamat, telepon, dan batas diskon kasir.
-6. **Data > Pengguna > Tambah akun**: isi nama, email, peran, dan tokonya, lalu kirim data masuknya ke orangnya. Kalau ingin mereka membuat kata sandi sendiri, pakai **Undang dengan kode**; mereka membuka aplikasi, lalu memilih "Saya punya kode undangan".
+5. **Pengaturan > Toko dan struk**: isi alamat, telepon, dan batas diskon kasir.
+6. **Pengaturan > Pengguna dan peran > Tambah akun**: isi nama, email, peran, dan tokonya, lalu kirim data masuknya ke orangnya. Kalau ingin mereka membuat kata sandi sendiri, pakai **Undang dengan kode**; mereka membuka aplikasi, lalu memilih "Saya punya kode undangan".
 
 ## 5. Pakai di toko
 
@@ -57,8 +57,8 @@ Jam toko sudah diatur ke WIB.
 
 ## 6. Absensi GPS dan selfie
 
-1. Di toko, buka **Data > Toko dan struk**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
-2. Buatkan akun tiap pegawai di **Data > Pengguna**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
+1. Di toko, buka **Pengaturan > Toko dan struk**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
+2. Buatkan akun tiap pegawai di **Pengaturan > Pengguna dan peran**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
 3. Isi jam masuk tiap pegawai di menu **Pegawai**. Lewat 10 menit dihitung telat.
 4. Foto dan jaraknya terlihat di menu Pegawai. Foto dihapus otomatis setelah 60 hari.
 
@@ -69,7 +69,7 @@ Beri tahu pegawai bahwa foto dan lokasinya dicatat saat absen. GPS masih bisa di
 1. Di menu **Pegawai**, pilih pegawai dan isi gaji pokok, uang harian, dan potongannya. Hanya pemilik yang bisa melihatnya.
 2. Kasbon dicatat lewat tombol **Kasbon** dan bisa dipotong saat gajian.
 3. Setelah bulan selesai, tekan **Hitung dan bayar**. Angka hadir, telat, dan alpa diambil dari absensi, jadi periksa absensinya dulu.
-4. Gaji otomatis masuk Pengeluaran. Jangan dicatat lagi di menu Data.
+4. Gaji otomatis masuk Pengeluaran. Jangan dicatat lagi secara manual di **Keuangan > Pengeluaran**.
 
 Aplikasi ini mencatat gaji, bukan mengirim uangnya. Pajak dan BPJS belum dihitung.
 
@@ -86,7 +86,7 @@ Tanpa langkah ini, QRIS tetap bisa dicatat manual seperti biasa.
 3. Di pengaturan function itu, matikan **Verify JWT**. Penggunanya tetap diperiksa di dalam function.
 4. Di **Edge Functions > Secrets**, tambahkan `MIDTRANS_SERVER_KEY` berisi kunci server dari Midtrans. Kunci ini hanya boleh ada di sini.
 5. Di Midtrans, isi alamat notifikasi pembayaran dengan `https://ALAMAT-PROJECT.supabase.co/functions/v1/qris`.
-6. Di aplikasi, buka **Data > Toko dan struk** dan ubah QRIS menjadi **Otomatis** untuk satu toko. Coba bayar dengan simulator Midtrans.
+6. Di aplikasi, buka **Pengaturan > Toko dan struk** dan ubah QRIS menjadi **Otomatis** untuk satu toko. Coba bayar dengan simulator Midtrans.
 7. Kalau sudah lancar, ganti kuncinya dengan kunci **Production**, dan tambahkan rahasia `MIDTRANS_PROD` berisi `ya`.
 
 Pembayaran tetap tercatat walaupun layar kasir tertutup atau HP mati. Kalau pembeli membayar setelah QR dibatalkan, transaksinya juga tercatat dan muncul di "perlu diperiksa".
@@ -112,10 +112,10 @@ Semua perubahan produk, stok, biaya, pembatalan, dan akses tercatat di tabel `au
 ## Kalau ada masalah
 
 - **Kasir lupa kata sandi**: jalankan `supabase/04_ganti_sandi.sql`.
-- **Pegawai keluar**: Data > Pengguna > Ubah akses > Nonaktif. Aksesnya ke data langsung tertutup.
+- **Pegawai keluar**: Pengaturan > Pengguna dan peran > Ubah akses > Nonaktif. Aksesnya ke data langsung tertutup.
 - **"Transaksi perlu diperiksa" di Beranda**: harga berbeda dari daftar, diskon lewat batas, jam perangkat salah, transaksi masuk setelah shift ditutup, atau QRIS dicatat manual padahal toko itu memakai QRIS otomatis.
 - **Setelah mengunggah versi baru**: naikkan angka `VERSI` di `situs/sw.js`.
 
 ## Cadangan
 
-Tombol unduh di menu Data hanya ringkasan, bukan cadangan penuh. Untuk cadangan database, pakai paket Supabase yang punya backup harian, atau jalankan `pg_dump` secara berkala.
+Tombol unduh di **Pengaturan > Cadangan** hanya ringkasan, bukan cadangan penuh. Untuk cadangan database, pakai paket Supabase yang punya backup harian, atau jalankan `pg_dump` secara berkala.
