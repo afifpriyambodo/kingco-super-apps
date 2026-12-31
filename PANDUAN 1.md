@@ -93,6 +93,10 @@ Pembayaran tetap tercatat walaupun layar kasir tertutup atau HP mati. Kalau pemb
 
 Midtrans memotong biaya per transaksi dan mencairkan uangnya belakangan. Omzet di aplikasi adalah nilai sebelum potongan itu.
 
+## Mode demo untuk presentasi
+
+Buka `/demo.html`. Aplikasinya sama, tetapi berisi data contoh lima toko selama sekitar empat bulan, tanpa login dan tanpa tersambung ke database. Pilihan **Lihat sebagai** menampilkan aplikasi dari sisi pemilik, manajer, kasir, atau staf. Semua yang dicoba hilang saat halaman dimuat ulang atau **Mulai ulang** ditekan. Data contohnya dibuat di `js/demo.js`.
+
 ## Siapa bisa apa
 
 | | Staf | Kasir | Manajer | Pemilik |
