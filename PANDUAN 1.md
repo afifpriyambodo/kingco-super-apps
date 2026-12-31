@@ -31,7 +31,7 @@ Jam toko sudah diatur ke WIB.
 3. Masuk ke akun Vercel Anda, lalu buka **vercel.com/drop**.
 4. Seret folder **`situs`** saja ke halaman itu. Jangan seret folder `kingco-web`, karena berisi file database.
 5. Pilih tim, beri nama project (misalnya `kingco`), lalu tekan **Deploy**. Alamatnya langsung https.
-6. Buka alamatnya, lalu masuk dengan akun pemilik.
+6. Buka alamatnya. Halaman depan berisi informasi umum; tekan **Masuk pegawai** (atau buka `/app.html`) untuk masuk dengan akun pemilik. Isi halaman depan diatur di `js/info.js`.
 
 **Memperbarui nanti:** buka project-nya di dashboard Vercel dan seret folder `situs` yang baru ke sana. Kalau diseret lagi ke vercel.com/drop, Vercel membuat project baru dengan alamat berbeda.
 
@@ -50,7 +50,7 @@ Jam toko sudah diatur ke WIB.
 
 ## 5. Pakai di toko
 
-- Buka website di Chrome, lalu pilih **Instal aplikasi** atau **Tambahkan ke layar utama**.
+- Buka `/app.html` di Chrome, lalu pilih **Instal aplikasi** atau **Tambahkan ke layar utama**.
 - Pasang driver printer struk di komputer dan jadikan printer bawaan. Ketuk nama Anda di kanan atas untuk memilih kertas 58 atau 80 mm dan cetak otomatis.
 - Kalau internet mati, kasir tetap bisa menjual dan mencetak. Transaksi terkirim sendiri saat internet kembali. Buka shift, tutup shift, dan kas keluar tetap butuh internet.
 - **Jangan hapus data browser** selama masih ada tulisan "transaksi menunggu dikirim".

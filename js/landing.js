@@ -1,0 +1,26 @@
+'use strict';
+{
+/* Aplikasi yang sudah diinstal dulu dibuka dari alamat ini, jadi langsung teruskan ke kasir. */
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('app.html');
+const $=i=>document.getElementById(i),{toko,kontak}=window.INFO;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const luar=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`,wa=n=>'https://wa.me/'+String(n).replace(/\D/g,'');
+
+/* deretan toko: dinding, sisi teduh, tenda, dan papan nama dari data */
+const W=[['#e07a5f','#c4624a','#fff4e0'],['#f0e2c4','#d8c6a0','#2f8f83'],['#e9b44c','#cf982f','#7a3b2e'],['#6fb1c9','#5396af','#fff4e0'],['#c9d6a3','#adbd82','#e07a5f']],T=[330,290,310,350,300];
+const kios=({nama},i)=>{const[d,s,t]=W[i%W.length],h=T[i%T.length],y=400-h,f=Math.min(27,205/(nama.length*.58)),atap=i%3===0?`<path d="M20 ${y}h220v-16h-60l-50-26-50 26H20z" fill="${s}"/>`:i%3===1?`<path d="M12 ${y-12}h236v14H12z" fill="${s}"/>`:`<path d="M20 ${y}v-18h30v-12h30v12h100v-12h30v12h30v18z" fill="${s}"/>`;
+return`<svg viewBox="8 0 244 400" width="244" height="400">${atap}<path d="M20 ${y}h220v${h}H20z" fill="${d}"/><path d="M204 ${y}h36v${h}h-36z" fill="${s}"/>
+${[0,1,2].map(k=>`<path d="M${44+k*62} ${y+66}v-26a19 19 0 0138 0v26z" fill="${(k+i)%3?'#ffe3a0':'#31564a'}"/><path d="M${40+k*62} ${y+66}h46v6h-46z" fill="${s}"/>`).join('')}
+<path d="M20 210h220v40H20z" fill="#123f33"/><text x="130" y="238" text-anchor="middle" font-size="${f}" fill="#fff">${esc(nama)}</text>
+<path d="M36 290h112v82H36z" fill="#ffe3a0"/><path d="M36 372l60-82h30l-60 82z" fill="#fff3cf"/><path d="M36 346h112v6H36zM89 290h5v82h-5z" fill="${s}"/>
+<path d="M166 290h52v110h-52z" fill="#123f33"/><path d="M173 298h38v58h-38z" fill="#ffe3a0"/><circle cx="210" cy="368" r="3" fill="#ffe3a0"/>
+${[...Array(8)].map((_,k)=>{const x=16+k*28.5;return`<path d="M${x} 250h28.5v32a14.25 12 0 01-28.5 0z" fill="${k%2?'#fffaf0':t==='#fff4e0'?'#0f6b50':t}"/>`}).join('')}<path d="M16 250h228v7H16z" fill="#0002"/></svg>`};
+$('jalan').innerHTML=toko.map(kios).join('');
+
+$('daftar').innerHTML=toko.map((t,i)=>{const L=[t.wa&&luar(wa(t.wa),'WhatsApp'),t.peta&&luar(t.peta,'Lihat peta')].filter(Boolean).join('');
+return`<li><i style="background:${W[i%W.length][0]}"></i><h3>${esc(t.nama)}</h3><div>${t.tentang?`<p>${esc(t.tentang)}</p>`:''}${t.alamat?`<p class="redup">${esc(t.alamat)}</p>`:''}${t.jam?`<p class="redup">Buka ${esc(t.jam)}</p>`:''}${L?`<p class="taut">${L}</p>`:''}</div></li>`}).join('');
+const K=[kontak.wa&&luar(wa(kontak.wa),'WhatsApp'),kontak.email&&`<a href="mailto:${esc(kontak.email)}">${esc(kontak.email)}</a>`,kontak.instagram&&luar('https://instagram.com/'+kontak.instagram,'@'+esc(kontak.instagram))].filter(Boolean);
+if(K.length){$('kon').innerHTML=K.join('');$('kontak').hidden=$('nk').hidden=false}
+$('th').textContent=new Date().getFullYear();
+try{if(localStorage.getItem('kingco.uid'))for(const a of document.querySelectorAll('[data-masuk]'))a.textContent='Buka aplikasi'}catch{}
+}
