@@ -69,6 +69,8 @@ summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
 .per,.tabs,.saring{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.per,.tabs{background:light-dark(#e6ebe7,#222826);border-radius:12px;padding:4px;width:max-content;max-width:100%}
 .per button,.tabs button{flex:none;border:0;background:none;min-height:38px;padding:6px 14px;border-radius:9px;color:var(--mut)}.per button:hover,.tabs button:hover{color:var(--ink)}.per button[aria-pressed=true],.tabs button[aria-pressed=true]{background:light-dark(#fff,#39423e);color:var(--ink);box-shadow:0 1px 3px #0002}
 .saring{gap:8px}.saring button{flex:none;min-height:38px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:500}.saring i{font-style:normal;color:var(--mut);font-size:13px}.saring button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.saring button[aria-pressed=true] i{color:inherit;opacity:.75}
+.strx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px;align-items:end}.strx .cari{grid-column:1/-1}.strx label:not(.cari){display:grid;gap:6px;font-weight:600;font-size:14px}.strx>*{min-width:0}@media(min-width:900px){.strx{grid-template-columns:minmax(200px,1fr) repeat(4,minmax(0,150px))}.strx .cari{grid-column:auto}}
+.ptg1{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}td .ptg1{max-width:170px}.trx td,.trx .tapp{white-space:nowrap}@media(max-width:420px){.strx input[type=date]{padding-inline:8px}}
 .alat{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px}
 
 /* ---------- kerangka ---------- */
