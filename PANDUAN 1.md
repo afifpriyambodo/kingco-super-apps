@@ -46,7 +46,7 @@ Jam toko sudah diatur ke WIB.
 3. **Stok**: periksa satuan (kg atau pcs), isi harga beli, harga jual, dan barcode.
 4. **Stok > Catat stok > Hitung fisik (opname)** untuk tiap barang, setelah toko tutup.
 5. **Data > Toko dan struk**: isi alamat, telepon, dan batas diskon kasir.
-6. **Data > Pengguna > Undang**: kirim kodenya ke kasir atau manajer. Mereka membuka website, lalu memilih "Saya punya kode undangan".
+6. **Data > Pengguna > Tambah akun**: isi nama, email, peran, dan tokonya, lalu kirim data masuknya ke orangnya. Kalau ingin mereka membuat kata sandi sendiri, pakai **Undang dengan kode**; mereka membuka aplikasi, lalu memilih "Saya punya kode undangan".
 
 ## 5. Pakai di toko
 
@@ -58,7 +58,7 @@ Jam toko sudah diatur ke WIB.
 ## 6. Absensi GPS dan selfie
 
 1. Di toko, buka **Data > Toko dan struk**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
-2. Undang tiap pegawai di **Data > Pengguna**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
+2. Buatkan akun tiap pegawai di **Data > Pengguna**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
 3. Isi jam masuk tiap pegawai di menu **Pegawai**. Lewat 10 menit dihitung telat.
 4. Foto dan jaraknya terlihat di menu Pegawai. Foto dihapus otomatis setelah 60 hari.
 
