@@ -124,6 +124,18 @@ window.Data = (() => {
       if (!data.session) return 'Akun dibuat. Buka email Anda untuk konfirmasi, lalu masuk.';
       await mulaiSesi(data.session); return null;
     },
+    /* Riwayat transaksi, 50 per halaman, langsung dari tabel. RLS membatasi ke toko milik pengguna. Hasil: {rows, n} atau {error}. */
+    async transaksi({ dari, sampai, no, bayar, status, toko, mulai = 0 }) {
+      let q = sb.from('sales').select('id,no,outlet_id,sold_at,business_date,discount,total,pay_method,cash_received,flags,void_reason,voided_at,voided_by,shifts(cashier_name,closed_at),sale_items(product_id,qty,price,total)', mulai ? {} : { count: 'exact' });
+      q = no ? q.ilike('no', '%' + no + '%') : q.gte('business_date', dari).lte('business_date', sampai);
+      if (toko && toko !== 'all') q = q.eq('outlet_id', toko);
+      if (bayar) q = q.eq('pay_method', bayar);
+      if (status === 'batal') q = q.not('voided_at', 'is', null); else if (status) q = q.is('voided_at', null);
+      if (status === 'periksa') q = q.neq('flags', '{}');
+      q = q.order('sold_at', { ascending: false }).order('id').range(mulai, mulai + 49);
+      let n = null, d = []; const e = await pakai(q.then(r => { n = r.count; return r; }), x => { d = x; });
+      return e ? { error: e.replace('Gagal menyimpan', 'Riwayat gagal dimuat') } : { n, rows: d.map(x => ({ id: x.id, no: x.no, outlet: x.outlet_id, at: x.sold_at, date: x.business_date, disc: x.discount, total: x.total, pay: x.pay_method, cash: x.cash_received, flags: x.flags, void: x.void_reason, voidAt: x.voided_at, voidBy: x.voided_by, by: x.shifts?.cashier_name || '', tutup: !!x.shifts?.closed_at, items: x.sale_items.map(i => ({ p: i.product_id, q: i.qty, h: i.price, t: i.total })) })) };
+    },
     /* Pemilik membuat akun untuk orang lain: undangan menentukan perannya, lalu akun didaftarkan lewat
        koneksi terpisah yang tidak disimpan, supaya sesi pemilik di perangkat ini tidak tergantikan. */
     async buatAkun({ nama, email, password, peran, toko }) {

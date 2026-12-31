@@ -100,6 +100,7 @@ Midtrans memotong biaya per transaksi dan mencairkan uangnya belakangan. Omzet d
 | Absen dan slip gaji sendiri | Ya | Ya | Ya | - |
 | Jual, buka dan tutup shift | Tidak | 1 toko | 1 toko | Semua |
 | Batal transaksi | Tidak | Miliknya, sebelum shift ditutup | Ya | Ya |
+| Riwayat transaksi semua kasir | Tidak | Tidak | Tokonya | Semua |
 | Stok, potong, produk, belanja | Tidak | Tidak | Ya | Ya |
 | Harga beli dan laba | Tidak | Tidak | Tokonya | Semua |
 | Absensi pegawai dan pengeluaran | Tidak | Tidak | Tokonya | Semua |
@@ -113,7 +114,8 @@ Semua perubahan produk, stok, biaya, pembatalan, dan akses tercatat di tabel `au
 
 - **Kasir lupa kata sandi**: jalankan `supabase/04_ganti_sandi.sql`.
 - **Pegawai keluar**: Pengaturan > Pengguna dan peran > Ubah akses > Nonaktif. Aksesnya ke data langsung tertutup.
-- **"Transaksi perlu diperiksa" di Beranda**: harga berbeda dari daftar, diskon lewat batas, jam perangkat salah, transaksi masuk setelah shift ditutup, atau QRIS dicatat manual padahal toko itu memakai QRIS otomatis.
+- **"Transaksi perlu diperiksa" di Beranda**: harga berbeda dari daftar, diskon lewat batas, jam perangkat salah, transaksi masuk setelah shift ditutup, atau QRIS dicatat manual padahal toko itu memakai QRIS otomatis. Ketuk peringatannya untuk membuka daftarnya.
+- **Mencari struk lama**: Keuangan > Transaksi. Cari lewat nomor struk, atau saring menurut tanggal, cara bayar, dan status. Struk bisa dicetak ulang. Membatalkan transaksi dari shift yang sudah ditutup mengoreksi omzet dan stok, tetapi tidak mengubah hitungan kas shift itu.
 - **Setelah mengunggah versi baru**: naikkan angka `VERSI` di `situs/sw.js`.
 
 ## Cadangan
