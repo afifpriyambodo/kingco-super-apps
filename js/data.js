@@ -124,6 +124,17 @@ window.Data = (() => {
       if (!data.session) return 'Akun dibuat. Buka email Anda untuk konfirmasi, lalu masuk.';
       await mulaiSesi(data.session); return null;
     },
+    /* Pemilik membuat akun untuk orang lain: undangan menentukan perannya, lalu akun didaftarkan lewat
+       koneksi terpisah yang tidak disimpan, supaya sesi pemilik di perangkat ini tidak tergantikan. */
+    async buatAkun({ nama, email, password, peran, toko }) {
+      let kode; const e = await rpc('buat_undangan', { p_email: email, p_name: nama, p_role: peran, p_outlet: toko }, d => { kode = d; });
+      if (e) return e;
+      const lain = supabase.createClient(cfg.url, cfg.key, { global: { fetch: fetchBatas }, auth: { storageKey: 'kingco.akunbaru', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+      const { data, error } = await lain.auth.signUp({ email, password, options: { data: { kode } } }).catch(x => ({ data: {}, error: x }));
+      if (error) return /already/i.test(error.message) ? 'Email ini sudah punya akun.' : error.code === 'weak_password' ? 'Kata sandi terlalu lemah. Pakai yang lebih panjang atau acak.' : error.code === 'email_address_invalid' ? 'Alamat email ini ditolak server. Pakai email yang benar-benar aktif.' : error.status === 429 ? 'Terlalu banyak akun dibuat sekaligus. Tunggu beberapa menit, lalu coba lagi.' : !error.status || error.status >= 500 && error.name === 'AuthRetryableFetchError' ? 'Tidak tersambung. Periksa daftar pengguna dulu sebelum mencoba lagi.' : 'Akun belum terbuat: ' + error.message;
+      if (!data.session) return 'Akun dibuat, tetapi pemiliknya harus membuka email konfirmasi dulu. Supaya bisa langsung masuk, matikan "Confirm email" di Supabase.';
+      await lain.auth.signOut({ scope: 'local' }).catch(() => {}); return null;
+    },
     async sandi(password) { const { error } = await sb.auth.updateUser({ password }); return error ? (error.code === 'same_password' ? 'Kata sandi baru sama dengan yang lama.' : 'Kata sandi belum terganti: ' + error.message) : null; },
     async keluar(paksa) {
       await kirimAntrian(); if (!paksa && antri.some(a => !a.kirim)) return 'Masih ada transaksi yang belum terkirim. Sambungkan internet dulu.';
