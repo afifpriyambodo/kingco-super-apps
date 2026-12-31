@@ -179,7 +179,7 @@ ${okp ? `<div class="g2"><div class="card">${kpl('Omzet paling naik')}${gerak(nk
   function unduh() {
     const q = s => { s = String(s ?? ''); if (/^[=+\-@]/.test(s) && isNaN(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }, b = x => String(Math.round(x * 100) / 100).replace('.', ',');
     const T = [['Produk', 'Satuan', 'Terjual', 'Omzet', 'Laba kotor', 'Margin (%)', 'Omzet periode sebelumnya'], ...Object.entries(kini.prod).sort((x, y) => y[1].t - x[1].t).map(([p, z]) => [nama(p), unit(p), b(z.q), b(z.t), z.c ? b(z.g) : '', z.c && z.t ? b(z.g / z.t * 100) : '', okp ? b(lalu.prod[p]?.t || 0) : ''])];
-    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + T.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv' })); l.download = `kingco-produk-${R.a}-${R.e}.csv`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5e3);
+    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + T.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv' })); l.download = `${Identitas.berkas()}-produk-${R.a}-${R.e}.csv`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5e3);
   }
   return {
     isi, lukis: () => { for (const id of GR.keys()) lukis(id); },
