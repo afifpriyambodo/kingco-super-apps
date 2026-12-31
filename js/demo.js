@@ -154,7 +154,21 @@ window.Data = (() => {
     const x = { ...p, outlet: sh.outlet, date: hariIni(), disc: p.disc || 0, flags, void: null, voidAt: null, voidBy: null, user: saya().id, items: p.items.map(i => ({ ...i, c: B.products[i.p].buy || 0 })) };
     catat(x); B.tx.unshift(B.tx.pop()); for (const i of x.items) geser(x.outlet, i.p, -i.q); ver++; return null;
   }
+  function analitik({ p_from: a, p_to: e, p_outlet: o, p_full: penuh = true }) {
+    const m = saya(), L = B.tx.filter(x => x.date >= a && x.date <= e && (!o || x.outlet === o) && (peran === 'pemilik' || x.outlet === m.outlet)), J = {}, Y = {}, V = {}, K = {}, P = {}, r = { n: 0, t: 0, disc: 0, nd: 0, v: 0, vt: 0, i: 0, hari: {}, toko: {} };
+    for (const x of L) {
+      const q = r.toko[x.outlet] ??= { n: 0, t: 0, v: 0 }, k = K[x.user] ??= { u: x.user, by: B.users[x.user]?.name || '', n: 0, t: 0, disc: 0, v: 0, sh: 0, ss: 0, sel: 0 };
+      if (x.void) { r.v++; r.vt += x.total; q.v++; k.v++; const z = V[x.void] ??= { r: x.void, n: 0, t: 0 }; z.n++; z.t += x.total; continue; }
+      for (const z of [r, q, k]) { z.n++; z.t += x.total; } r.disc += x.disc; k.disc += x.disc; if (x.disc) r.nd++; r.i += x.items.length; r.hari[x.date] = (r.hari[x.date] || 0) + 1; if (!penuh) continue;
+      const w = pukul(x.date, 0).getDay(), h = new Date(x.at).getHours(); for (const z of [J[w + '|' + h] ??= { w, h, n: 0, t: 0 }, Y[x.pay] ??= { k: x.pay, n: 0, t: 0 }]) { z.n++; z.t += x.total; }
+      const I = [...new Set(x.items.map(i => i.p))].sort(); I.forEach((p, i) => I.slice(i + 1).forEach(q => { (P[p + '|' + q] ??= { a: p, b: q, n: 0 }).n++; }));
+    }
+    if (!penuh) return r;
+    for (const s of Object.values(B.shifts)) { const d = iso(new Date(s.start)); if (s.end && d >= a && d <= e && K[s.user] && (!o || s.outlet === o)) { const k = K[s.user], z = s.count - s.exp; k.sh++; k.sel += z; if (z) k.ss++; } }
+    return { ...r, jam: Object.values(J), bayar: Object.values(Y).sort((x, y) => y.t - x.t), batal: Object.values(V).sort((x, y) => y.n - x.n).slice(0, 8), kasir: Object.values(K).sort((x, y) => y.t - x.t), pasangan: Object.values(P).filter(x => x.n > 2).sort((x, y) => y.n - x.n).slice(0, 10) };
+  }
   const RPC = {
+    analitik(p, h) { h?.(analitik(p)); },
     tambah_toko({ p }) { let id = p.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'toko', n = 1; const d = id; while (B.outlets.some(o => o.id === id)) id = d + ++n; B.outlets.push({ id, off: false, tz: 'Asia/Jakarta' }); SIMPAN.outlets(id, p); },
     hapus_toko({ p_id }, h) { const o = B.outlets.find(x => x.id === p_id), pakai = L => L.some(x => (x.outlet || x.outlet_id || x.o) === p_id); if (B.outlets.filter(x => !x.off).length < 2) return 'Harus ada minimal satu toko yang buka.'; if (Object.values(B.shifts).some(s => s.outlet === p_id && !s.end)) return 'Masih ada shift yang buka di toko ini. Tutup shiftnya dulu.';
       if (pakai(Object.values(B.staff)) || pakai(Object.values(B.users).filter(u => u.active))) return 'Masih ada pegawai atau pengguna aktif di toko ini. Pindahkan atau nonaktifkan dulu.'; B.undangan = B.undangan.filter(u => u.outlet !== p_id);
@@ -196,7 +210,7 @@ window.Data = (() => {
   return {
     demo: true, siap: true, umur: 0, kunci: 'kingco.demo', get D() { return lihat(); }, get peran() { return peran; }, set peran(p) { peran = p; ver++; },
     muat: async () => true, kirimAntrian: async () => {}, mulai: async () => true, status: () => ({ online: true, tunggu: 0, tolak: [], lama: 0 }),
-    jual: async p => jual(p), rpc: async (n, a, h) => laku(RPC[n](a, h)), simpan: async (c, id, v) => laku(SIMPAN[c](id, v)), hapus: async (c, id) => laku(HAPUS[c](id)),
+    jual: async p => jual(p), rpc: async (n, a, h) => n === 'analitik' ? RPC[n](a, h) || null : laku(RPC[n](a, h)), simpan: async (c, id, v) => laku(SIMPAN[c](id, v)), hapus: async (c, id) => laku(HAPUS[c](id)),
     target: async L => { for (const x of L) B.targets[x.outlet_id] = { v: x.monthly }; return laku(); },
     async transaksi({ dari, sampai, no, bayar: b, status, toko, mulai = 0 }) { const m = saya(), L = B.tx.filter(x => (no ? x.no.toLowerCase().includes(no.toLowerCase()) : x.date >= dari && x.date <= sampai) && (toko === 'all' || x.outlet === toko) && (peran === 'pemilik' || x.outlet === m.outlet) && (!b || x.pay === b) && (!status || (status === 'batal' ? x.void : !x.void && (status !== 'periksa' || x.flags.length)))); return { n: L.length, rows: L.slice(mulai, mulai + 50).map(x => ({ ...x, by: B.shifts[x.shift].by, tutup: !!B.shifts[x.shift].end })) }; },
     /* QRIS tiruan: dianggap lunas sekitar 8 detik setelah QR muncul. Isi QR bukan kode pembayaran. */
