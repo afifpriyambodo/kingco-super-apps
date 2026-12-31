@@ -1,0 +1,121 @@
+# Panduan pasang Kingco super app
+
+Isi paket:
+
+- `supabase/`: `pasang_semua.sql` untuk pemasangan baru (gabungan `01` dan `02`), 2 file bantu, dan `functions/qris` untuk QRIS otomatis
+- `situs/`: website-nya, tinggal diunggah ke hosting
+
+Mulai dari satu toko dulu. Aplikasi kasir lama tetap dipakai sampai hitungan kas dan stok di aplikasi ini cocok beberapa hari berturut-turut.
+
+## Sudah memasang versi pertama?
+
+Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi.
+
+## 1. Siapkan database
+
+1. Buat **project Supabase baru yang kosong**, khusus Kingco. Jangan digabung dengan database kantor atau project lain.
+2. Buka **SQL Editor**, tempel seluruh isi `supabase/pasang_semua.sql`, lalu Run. Jalankan satu kali saja. Kalau ada kesalahan, tidak ada yang tersimpan setengah jalan.
+3. Buka **Authentication > Sign In / Providers > Email**, matikan **Confirm email**. Pendaftaran tetap aman karena butuh kode undangan yang cocok dengan emailnya.
+
+Jam toko sudah diatur ke WIB.
+
+## 2. Buat akun pemilik
+
+1. Buka **Authentication > Users > Add user**. Isi email dan kata sandi Anda.
+2. Buka `supabase/03_jadikan_pemilik.sql`, ganti email dan namanya, lalu jalankan di SQL Editor.
+
+## 3. Pasang website di Vercel
+
+1. Di Supabase, buka **Project Settings**. Salin alamat project (`https://....supabase.co`) dari Data API dan kunci **publishable** dari API Keys.
+2. Di komputer, ekstrak `kingco-web.zip`, buka `situs/js/config.js` dengan Notepad, tempel keduanya di antara tanda kutip, lalu simpan. **Jangan pernah** memakai kunci `secret` atau `service_role`.
+3. Masuk ke akun Vercel Anda, lalu buka **vercel.com/drop**.
+4. Seret folder **`situs`** saja ke halaman itu. Jangan seret folder `kingco-web`, karena berisi file database.
+5. Pilih tim, beri nama project (misalnya `kingco`), lalu tekan **Deploy**. Alamatnya langsung https.
+6. Buka alamatnya, lalu masuk dengan akun pemilik.
+
+**Memperbarui nanti:** buka project-nya di dashboard Vercel dan seret folder `situs` yang baru ke sana. Kalau diseret lagi ke vercel.com/drop, Vercel membuat project baru dengan alamat berbeda.
+
+**Domain sendiri:** tambahkan di pengaturan Domains pada project Vercel. Lakukan sebelum kasir mulai dipakai, karena data yang belum terkirim dan aplikasi yang sudah diinstal terikat pada alamat lamanya.
+
+**Paket Vercel:** paket Hobby hanya untuk pemakaian pribadi nonkomersial. Untuk toko, pakai paket Pro.
+
+## 4. Isi data awal
+
+1. Masuk sebagai pemilik. Beranda menampilkan langkah yang perlu dikerjakan.
+2. **Data > Impor**: masukkan laporan penjualan dari kasir lama. Daftar produk ikut terbuat.
+3. **Stok**: periksa satuan (kg atau pcs), isi harga beli, harga jual, dan barcode.
+4. **Stok > Catat stok > Hitung fisik (opname)** untuk tiap barang, setelah toko tutup.
+5. **Data > Toko dan struk**: isi alamat, telepon, dan batas diskon kasir.
+6. **Data > Pengguna > Undang**: kirim kodenya ke kasir atau manajer. Mereka membuka website, lalu memilih "Saya punya kode undangan".
+
+## 5. Pakai di toko
+
+- Buka website di Chrome, lalu pilih **Instal aplikasi** atau **Tambahkan ke layar utama**.
+- Pasang driver printer struk di komputer dan jadikan printer bawaan. Ketuk nama Anda di kanan atas untuk memilih kertas 58 atau 80 mm dan cetak otomatis.
+- Kalau internet mati, kasir tetap bisa menjual dan mencetak. Transaksi terkirim sendiri saat internet kembali. Buka shift, tutup shift, dan kas keluar tetap butuh internet.
+- **Jangan hapus data browser** selama masih ada tulisan "transaksi menunggu dikirim".
+
+## 6. Absensi GPS dan selfie
+
+1. Di toko, buka **Data > Toko dan struk**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
+2. Undang tiap pegawai di **Data > Pengguna**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
+3. Isi jam masuk tiap pegawai di menu **Pegawai**. Lewat 10 menit dihitung telat.
+4. Foto dan jaraknya terlihat di menu Pegawai. Foto dihapus otomatis setelah 60 hari.
+
+Beri tahu pegawai bahwa foto dan lokasinya dicatat saat absen. GPS masih bisa dipalsukan dengan aplikasi tertentu, jadi sesekali cocokkan fotonya.
+
+## 7. Gaji dan kasbon
+
+1. Di menu **Pegawai**, pilih pegawai dan isi gaji pokok, uang harian, dan potongannya. Hanya pemilik yang bisa melihatnya.
+2. Kasbon dicatat lewat tombol **Kasbon** dan bisa dipotong saat gajian.
+3. Setelah bulan selesai, tekan **Hitung dan bayar**. Angka hadir, telat, dan alpa diambil dari absensi, jadi periksa absensinya dulu.
+4. Gaji otomatis masuk Pengeluaran. Jangan dicatat lagi di menu Data.
+
+Aplikasi ini mencatat gaji, bukan mengirim uangnya. Pajak dan BPJS belum dihitung.
+
+## 8. Hasil potong
+
+Buka **Stok > Potong atau olah**. Pilih bahan (misalnya karkas), isi beratnya, lalu isi tiap hasilnya. Tulang atau lemak yang dijual juga dimasukkan sebagai hasil. Modal dibagi menurut harga jual, jadi isi harga jual tiap hasil lebih dulu.
+
+## 9. QRIS otomatis (boleh menyusul)
+
+Tanpa langkah ini, QRIS tetap bisa dicatat manual seperti biasa.
+
+1. Daftar akun usaha di Midtrans dan minta QRIS diaktifkan. Mulai dari mode **Sandbox**.
+2. Di Supabase, buka **Edge Functions**, buat function bernama persis `qris`, lalu tempel isi `supabase/functions/qris/index.ts` dan deploy.
+3. Di pengaturan function itu, matikan **Verify JWT**. Penggunanya tetap diperiksa di dalam function.
+4. Di **Edge Functions > Secrets**, tambahkan `MIDTRANS_SERVER_KEY` berisi kunci server dari Midtrans. Kunci ini hanya boleh ada di sini.
+5. Di Midtrans, isi alamat notifikasi pembayaran dengan `https://ALAMAT-PROJECT.supabase.co/functions/v1/qris`.
+6. Di aplikasi, buka **Data > Toko dan struk** dan ubah QRIS menjadi **Otomatis** untuk satu toko. Coba bayar dengan simulator Midtrans.
+7. Kalau sudah lancar, ganti kuncinya dengan kunci **Production**, dan tambahkan rahasia `MIDTRANS_PROD` berisi `ya`.
+
+Pembayaran tetap tercatat walaupun layar kasir tertutup atau HP mati. Kalau pembeli membayar setelah QR dibatalkan, transaksinya juga tercatat dan muncul di "perlu diperiksa".
+
+Midtrans memotong biaya per transaksi dan mencairkan uangnya belakangan. Omzet di aplikasi adalah nilai sebelum potongan itu.
+
+## Siapa bisa apa
+
+| | Staf | Kasir | Manajer | Pemilik |
+|---|---|---|---|---|
+| Absen dan slip gaji sendiri | Ya | Ya | Ya | - |
+| Jual, buka dan tutup shift | Tidak | 1 toko | 1 toko | Semua |
+| Batal transaksi | Tidak | Miliknya, sebelum shift ditutup | Ya | Ya |
+| Stok, potong, produk, belanja | Tidak | Tidak | Ya | Ya |
+| Harga beli dan laba | Tidak | Tidak | Tokonya | Semua |
+| Absensi pegawai dan pengeluaran | Tidak | Tidak | Tokonya | Semua |
+| Gaji, kasbon, target, pengguna, toko | Tidak | Tidak | Tidak | Ya |
+
+Produk dan harganya berlaku untuk semua toko, jadi perubahan oleh manajer ikut berlaku di toko lain.
+
+Semua perubahan produk, stok, biaya, pembatalan, dan akses tercatat di tabel `audit_log`.
+
+## Kalau ada masalah
+
+- **Kasir lupa kata sandi**: jalankan `supabase/04_ganti_sandi.sql`.
+- **Pegawai keluar**: Data > Pengguna > Ubah akses > Nonaktif. Aksesnya ke data langsung tertutup.
+- **"Transaksi perlu diperiksa" di Beranda**: harga berbeda dari daftar, diskon lewat batas, jam perangkat salah, transaksi masuk setelah shift ditutup, atau QRIS dicatat manual padahal toko itu memakai QRIS otomatis.
+- **Setelah mengunggah versi baru**: naikkan angka `VERSI` di `situs/sw.js`.
+
+## Cadangan
+
+Tombol unduh di menu Data hanya ringkasan, bukan cadangan penuh. Untuk cadangan database, pakai paket Supabase yang punya backup harian, atau jalankan `pg_dump` secara berkala.
