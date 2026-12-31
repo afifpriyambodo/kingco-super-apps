@@ -2,14 +2,14 @@
 
 Isi paket:
 
-- `supabase/`: `pasang_semua.sql` untuk pemasangan baru (gabungan `01` dan `02`), 2 file bantu, dan `functions/qris` untuk QRIS otomatis
+- `supabase/`: `pasang_semua.sql` untuk pemasangan baru (gabungan `01`, `02`, `05`, dan `06`), 2 file bantu, dan `functions/qris` untuk QRIS otomatis
 - `situs/`: website-nya, tinggal diunggah ke hosting
 
 Mulai dari satu toko dulu. Aplikasi kasir lama tetap dipakai sampai hitungan kas dan stok di aplikasi ini cocok beberapa hari berturut-turut.
 
 ## Sudah memasang versi pertama?
 
-Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi. Setelah itu jalankan juga `supabase/05_manajemen_toko.sql` satu kali.
+Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi. Setelah itu jalankan juga `supabase/05_manajemen_toko.sql` dan `supabase/06_analitik.sql`, masing-masing satu kali.
 
 ## 1. Siapkan database
 
@@ -41,7 +41,7 @@ Jam toko sudah diatur ke WIB.
 
 ## 4. Isi data awal
 
-1. Masuk sebagai pemilik. Beranda menampilkan langkah yang perlu dikerjakan. Di HP, menu Pegawai dan Pengaturan ada di **Lainnya**.
+1. Masuk sebagai pemilik. Beranda menampilkan langkah yang perlu dikerjakan. Di HP, menu Analitik, Pegawai, dan Pengaturan ada di **Lainnya**.
 2. **Pengaturan > Impor**: masukkan laporan penjualan dari kasir lama. Daftar produk ikut terbuat.
 3. **Stok**: periksa satuan (kg atau pcs), isi harga beli, harga jual, dan barcode.
 4. **Stok > Catat stok > Hitung fisik (opname)** untuk tiap barang, setelah toko tutup.
@@ -63,6 +63,18 @@ Hanya pemilik yang bisa. Database yang dipasang sebelum fitur ini ada perlu menj
 - **Ubah atau lengkapi data:** ketuk tokonya. Yang belum diisi ditulis di bawah namanya.
 - **Halaman depan:** pilih **Tampilkan toko ini** supaya nama, yang dijual, alamat, jam buka, WhatsApp, dan peta tampil untuk umum. Selama belum ada toko yang ditampilkan, halaman depan memakai daftar di `js/info.js`.
 - **Hapus:** ketuk tokonya, lalu **Hapus toko ini**. Toko yang belum pernah dipakai dihapus permanen. Toko yang sudah punya riwayat ditutup: hilang dari pilihan, tetapi laporan lamanya tetap ada, dan bisa dibuka lagi. Shift harus sudah ditutup, dan pegawai serta penggunanya dipindahkan atau dinonaktifkan dulu.
+
+## Analitik
+
+Untuk pemilik dan manajer. Database yang dipasang sebelum fitur ini ada perlu menjalankan `supabase/06_analitik.sql` satu kali di SQL Editor. File ini hanya membaca data. Pemasangan baru lewat `pasang_semua.sql` sudah memuatnya.
+
+- **Ringkasan:** omzet, laba kotor, jumlah dan rata-rata transaksi, diskon, dan pembatalan, dibandingkan dengan periode sebelumnya.
+- **Produk:** omzet, laba, dan margin tiap produk, kelas A, B, C menurut sumbangan omzet, yang naik dan turun, yang sering dibeli bersama, dan stok yang tidak terjual. Bisa diunduh sebagai CSV.
+- **Waktu:** jam dan hari paling ramai, serta omzet per bulan.
+- **Toko:** perbandingan semua toko.
+- **Kasir dan pembayaran:** cara bayar, alasan pembatalan, kinerja kasir, dan selisih kas.
+
+Omzet dan laba dihitung dari semua penjualan, termasuk hasil impor. Jumlah transaksi, jam, cara bayar, dan kasir hanya dari transaksi yang dibuat di kasir aplikasi ini. Data yang bisa dilihat paling lama 190 hari ke belakang.
 
 ## 6. Absensi GPS dan selfie
 
@@ -115,6 +127,7 @@ Buka `/demo.html`. Aplikasinya sama, tetapi berisi data contoh lima toko selama 
 | Batal transaksi | Tidak | Miliknya, sebelum shift ditutup | Ya | Ya |
 | Riwayat transaksi semua kasir | Tidak | Tidak | Tokonya | Semua |
 | Stok, potong, produk, belanja | Tidak | Tidak | Ya | Ya |
+| Analitik | Tidak | Tidak | Tokonya | Semua |
 | Harga beli dan laba | Tidak | Tidak | Tokonya | Semua |
 | Absensi pegawai dan pengeluaran | Tidak | Tidak | Tokonya | Semua |
 | Gaji, kasbon, target, pengguna, toko | Tidak | Tidak | Tidak | Ya |
