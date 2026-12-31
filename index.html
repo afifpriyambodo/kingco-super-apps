@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kingco</title>
-<meta name="description" content="Kingco Management mengelola Kingcow, Bu Asrori 1, Bu Asrori 2, Kingfish, dan Suka Suka Space.">
-<meta property="og:title" content="Kingco"><meta property="og:description" content="Satu nama di balik lima toko."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
+<meta name="description" content="Daftar toko yang dikelola Kingco Management.">
+<meta property="og:title" content="Kingco"><meta property="og:description" content="Satu nama di balik toko-toko kami."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#0b3b2e">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon/ikon-192.png">
 <link rel="stylesheet" href="landing.css">
-<script src="js/info.js"></script><script src="js/landing.js" defer></script>
+<script src="js/config.js"></script><script src="js/info.js"></script><script src="js/landing.js" defer></script>
 </head><body>
 <a class="lompat" href="#toko">Langsung ke daftar toko</a>
 <div class="depan">
@@ -18,8 +18,8 @@
 <a class="tbl garis" href="app.html" data-masuk>Masuk pegawai</a>
 </header>
 <div class="isi judul">
-<h1>Satu nama di balik lima toko.</h1>
-<p>Kingco Management mengelola Kingcow, Bu Asrori 1, Bu Asrori 2, Kingfish, dan Suka Suka Space.</p>
+<h1 id="h1">Satu nama di balik lima toko.</h1>
+<p id="sub">Kingco Management mengelola Kingcow, Bu Asrori 1, Bu Asrori 2, Kingfish, dan Suka Suka Space.</p>
 <a class="tbl limau" href="#toko">Lihat toko kami</a>
 </div>
 <div class="jalan" id="jalan" aria-hidden="true"></div>

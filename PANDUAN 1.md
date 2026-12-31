@@ -9,7 +9,7 @@ Mulai dari satu toko dulu. Aplikasi kasir lama tetap dipakai sampai hitungan kas
 
 ## Sudah memasang versi pertama?
 
-Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi.
+Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi. Setelah itu jalankan juga `supabase/05_manajemen_toko.sql` satu kali.
 
 ## 1. Siapkan database
 
@@ -45,7 +45,7 @@ Jam toko sudah diatur ke WIB.
 2. **Pengaturan > Impor**: masukkan laporan penjualan dari kasir lama. Daftar produk ikut terbuat.
 3. **Stok**: periksa satuan (kg atau pcs), isi harga beli, harga jual, dan barcode.
 4. **Stok > Catat stok > Hitung fisik (opname)** untuk tiap barang, setelah toko tutup.
-5. **Pengaturan > Toko dan struk**: isi alamat, telepon, dan batas diskon kasir.
+5. **Pengaturan > Toko**: isi data tiap toko, pesan struk, dan batas diskon kasir. Lihat bagian Mengelola toko.
 6. **Pengaturan > Pengguna dan peran > Tambah akun**: isi nama, email, peran, dan tokonya, lalu kirim data masuknya ke orangnya. Kalau ingin mereka membuat kata sandi sendiri, pakai **Undang dengan kode**; mereka membuka aplikasi, lalu memilih "Saya punya kode undangan".
 
 ## 5. Pakai di toko
@@ -55,9 +55,18 @@ Jam toko sudah diatur ke WIB.
 - Kalau internet mati, kasir tetap bisa menjual dan mencetak. Transaksi terkirim sendiri saat internet kembali. Buka shift, tutup shift, dan kas keluar tetap butuh internet.
 - **Jangan hapus data browser** selama masih ada tulisan "transaksi menunggu dikirim".
 
+## Mengelola toko
+
+Hanya pemilik yang bisa. Database yang dipasang sebelum fitur ini ada perlu menjalankan `supabase/05_manajemen_toko.sql` satu kali di SQL Editor. Pemasangan baru lewat `pasang_semua.sql` sudah memuatnya.
+
+- **Tambah:** **Pengaturan > Toko > Tambah toko**. Setelah itu isi stok awal, target, pegawai, dan akunnya.
+- **Ubah atau lengkapi data:** ketuk tokonya. Yang belum diisi ditulis di bawah namanya.
+- **Halaman depan:** pilih **Tampilkan toko ini** supaya nama, yang dijual, alamat, jam buka, WhatsApp, dan peta tampil untuk umum. Selama belum ada toko yang ditampilkan, halaman depan memakai daftar di `js/info.js`.
+- **Hapus:** ketuk tokonya, lalu **Hapus toko ini**. Toko yang belum pernah dipakai dihapus permanen. Toko yang sudah punya riwayat ditutup: hilang dari pilihan, tetapi laporan lamanya tetap ada, dan bisa dibuka lagi. Shift harus sudah ditutup, dan pegawai serta penggunanya dipindahkan atau dinonaktifkan dulu.
+
 ## 6. Absensi GPS dan selfie
 
-1. Di toko, buka **Pengaturan > Toko dan struk**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
+1. Di toko, buka **Pengaturan > Toko**, pilih tokonya, tekan **Pakai lokasi saya sekarang**, lalu Simpan. Ulangi untuk tiap toko. Selama lokasi belum diatur, pegawai bisa absen dari mana saja.
 2. Buatkan akun tiap pegawai di **Pengaturan > Pengguna dan peran**. Pegawai yang bukan kasir pakai peran **Staf**, yang hanya bisa absen dan melihat slip gajinya.
 3. Isi jam masuk tiap pegawai di menu **Pegawai**. Lewat 10 menit dihitung telat.
 4. Foto dan jaraknya terlihat di menu Pegawai. Foto dihapus otomatis setelah 60 hari.
@@ -86,7 +95,7 @@ Tanpa langkah ini, QRIS tetap bisa dicatat manual seperti biasa.
 3. Di pengaturan function itu, matikan **Verify JWT**. Penggunanya tetap diperiksa di dalam function.
 4. Di **Edge Functions > Secrets**, tambahkan `MIDTRANS_SERVER_KEY` berisi kunci server dari Midtrans. Kunci ini hanya boleh ada di sini.
 5. Di Midtrans, isi alamat notifikasi pembayaran dengan `https://ALAMAT-PROJECT.supabase.co/functions/v1/qris`.
-6. Di aplikasi, buka **Pengaturan > Toko dan struk** dan ubah QRIS menjadi **Otomatis** untuk satu toko. Coba bayar dengan simulator Midtrans.
+6. Di aplikasi, buka **Pengaturan > Toko** dan ubah QRIS menjadi **Otomatis** untuk satu toko. Coba bayar dengan simulator Midtrans.
 7. Kalau sudah lancar, ganti kuncinya dengan kunci **Production**, dan tambahkan rahasia `MIDTRANS_PROD` berisi `ya`.
 
 Pembayaran tetap tercatat walaupun layar kasir tertutup atau HP mati. Kalau pembeli membayar setelah QR dibatalkan, transaksinya juga tercatat dan muncul di "perlu diperiksa".
