@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; manifest-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kingco</title>
 <meta name="description" content="Daftar toko yang dikelola Kingco Management.">
 <meta property="og:title" content="Kingco"><meta property="og:description" content="Satu nama di balik toko-toko kami."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#0b3b2e">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon/ikon-192.png">
 <link rel="stylesheet" href="landing.css">
-<script src="js/config.js"></script><script src="js/info.js"></script><script src="js/landing.js" defer></script>
+<script src="js/config.js"></script><script src="js/identitas.js"></script><script src="js/info.js"></script><script src="js/landing.js" defer></script>
 </head><body>
 <a class="lompat" href="#toko">Langsung ke daftar toko</a>
 <div class="depan">
 <header class="isi">
-<a class="merek" href="./"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120"/><path d="M176 128v256M334 128 184 262l160 122"/></svg>Kingco</a>
+<a class="merek" href="./" data-merek><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120"/><path d="M176 128v256M334 128 184 262l160 122"/></svg>Kingco</a>
 <nav aria-label="Menu"><a href="#toko">Toko</a><a href="#belanja">Belanja</a><a href="#kontak" id="nk" hidden>Kontak</a></nav>
 <a class="tbl garis" href="app.html" data-masuk>Masuk pegawai</a>
 </header>
@@ -27,14 +27,14 @@
 <main>
 <section id="toko"><div class="isi"><h2>Toko kami</h2><ul class="daftar" id="daftar"></ul></div></section>
 <section id="belanja" class="hijau"><div class="isi">
-<h2>Belanja di Kingco</h2>
+<h2>Belanja di <span data-nama>Kingco</span></h2>
 <div class="tiga">
-<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24V8h16l20 20-16 16z"/><circle cx="15" cy="17" r="2.6"/></svg><h3>Harga sama</h3><p>Daftar harga produk berlaku untuk semua toko Kingco.</p></div>
+<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24V8h16l20 20-16 16z"/><circle cx="15" cy="17" r="2.6"/></svg><h3>Harga sama</h3><p>Daftar harga produk berlaku untuk semua toko <span data-nama>Kingco</span>.</p></div>
 <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M12 30h8"/></svg><h3>Bebas pilih cara bayar</h3><p>Tunai, QRIS, transfer, atau kartu.</p></div>
 <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h26v38l-5-4-4 4-4-4-4 4-4-4-5 4zM17 15h14M17 23h14M17 31h8"/></svg><h3>Belanja tercatat</h3><p>Setiap transaksi punya nomor dan struk, jadi mudah dicek kembali.</p></div>
 </div></div></section>
 <section id="kontak" hidden><div class="isi kontak"><h2>Hubungi kami</h2><div id="kon"></div></div></section>
-<section class="tim"><div class="isi"><div><h2>Bagian dari tim Kingco?</h2><p>Kasir, stok, absen, dan slip gaji ada di satu aplikasi. Baru bergabung? Siapkan kode undangan dari pemilik.</p></div><a class="tbl gelap" href="app.html" data-masuk>Masuk pegawai</a></div></section>
+<section class="tim"><div class="isi"><div><h2>Bagian dari tim <span data-nama>Kingco</span>?</h2><p>Kasir, stok, absen, dan slip gaji ada di satu aplikasi. Baru bergabung? Siapkan kode undangan dari pemilik.</p></div><a class="tbl gelap" href="app.html" data-masuk>Masuk pegawai</a></div></section>
 </main>
-<footer><div class="isi"><span>© <span id="th">2026</span> Kingco Management</span><a href="#toko">Toko</a><a href="app.html">Aplikasi pegawai</a></div></footer>
+<footer><div class="isi"><span>© <span id="th">2026</span> <span data-usaha>Kingco Management</span></span><a href="#toko">Toko</a><a href="app.html">Aplikasi pegawai</a></div></footer>
 </body></html>

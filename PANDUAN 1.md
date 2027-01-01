@@ -2,14 +2,14 @@
 
 Isi paket:
 
-- `supabase/`: `pasang_semua.sql` untuk pemasangan baru (gabungan `01`, `02`, `05`, dan `06`), 2 file bantu, dan `functions/qris` untuk QRIS otomatis
+- `supabase/`: `pasang_semua.sql` untuk pemasangan baru (gabungan `01`, `02`, `05`, `06`, dan `07`), 2 file bantu, dan `functions/qris` untuk QRIS otomatis
 - `situs/`: website-nya, tinggal diunggah ke hosting
 
 Mulai dari satu toko dulu. Aplikasi kasir lama tetap dipakai sampai hitungan kas dan stok di aplikasi ini cocok beberapa hari berturut-turut.
 
 ## Sudah memasang versi pertama?
 
-Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi. Setelah itu jalankan juga `supabase/05_manajemen_toko.sql` dan `supabase/06_analitik.sql`, masing-masing satu kali.
+Jalankan `supabase/02_fitur_tambahan.sql` satu kali, lalu unggah ulang isi folder `situs/` **kecuali** `js/config.js`. Selesai. Jangan jalankan `01_skema.sql` lagi. Setelah itu jalankan juga `supabase/05_manajemen_toko.sql`, `supabase/06_analitik.sql`, dan `supabase/07_identitas.sql`, berurutan, masing-masing satu kali.
 
 ## 1. Siapkan database
 
@@ -31,7 +31,7 @@ Jam toko sudah diatur ke WIB.
 3. Masuk ke akun Vercel Anda, lalu buka **vercel.com/drop**.
 4. Seret folder **`situs`** saja ke halaman itu. Jangan seret folder `kingco-web`, karena berisi file database.
 5. Pilih tim, beri nama project (misalnya `kingco`), lalu tekan **Deploy**. Alamatnya langsung https.
-6. Buka alamatnya. Halaman depan berisi informasi umum; tekan **Masuk pegawai** (atau buka `/app.html`) untuk masuk dengan akun pemilik. Isi halaman depan diatur di `js/info.js`.
+6. Buka alamatnya. Halaman depan berisi informasi umum; tekan **Masuk pegawai** (atau buka `/app.html`) untuk masuk dengan akun pemilik. Isi halaman depan diatur di **Pengaturan > Toko** dan **Pengaturan > Identitas aplikasi**.
 
 **Memperbarui nanti:** buka project-nya di dashboard Vercel dan seret folder `situs` yang baru ke sana. Kalau diseret lagi ke vercel.com/drop, Vercel membuat project baru dengan alamat berbeda.
 
@@ -63,6 +63,17 @@ Hanya pemilik yang bisa. Database yang dipasang sebelum fitur ini ada perlu menj
 - **Ubah atau lengkapi data:** ketuk tokonya. Yang belum diisi ditulis di bawah namanya.
 - **Halaman depan:** pilih **Tampilkan toko ini** supaya nama, yang dijual, alamat, jam buka, WhatsApp, dan peta tampil untuk umum. Selama belum ada toko yang ditampilkan, halaman depan memakai daftar di `js/info.js`.
 - **Hapus:** ketuk tokonya, lalu **Hapus toko ini**. Toko yang belum pernah dipakai dihapus permanen. Toko yang sudah punya riwayat ditutup: hilang dari pilihan, tetapi laporan lamanya tetap ada, dan bisa dibuka lagi. Shift harus sudah ditutup, dan pegawai serta penggunanya dipindahkan atau dinonaktifkan dulu.
+
+## Logo toko dan identitas aplikasi
+
+Hanya pemilik yang bisa. Database yang dipasang sebelum fitur ini ada perlu menjalankan `supabase/07_identitas.sql` satu kali di SQL Editor. Pemasangan baru lewat `pasang_semua.sql` sudah memuatnya.
+
+- **Logo toko:** **Pengaturan > Toko**, ketuk tokonya, lalu **Pilih gambar**. Logonya tampil di kasir, daftar toko, struk, dan halaman depan. Untuk struk bisa dimatikan lewat **Logo di struk**.
+- **Identitas aplikasi:** **Pengaturan > Identitas aplikasi**. Yang bisa diganti: nama aplikasi, nama usaha, kalimat di halaman masuk, logo, ikon (favicon), warna, judul dan pembuka halaman depan, serta kontak umum.
+- Gambar PNG, JPG, WebP, atau SVG dikecilkan otomatis sebelum disimpan. Kalau ikon dikosongkan, ikon dibuat dari logo.
+- Perangkat lain ikut berganti dalam beberapa menit. Aplikasi yang sudah diinstal di HP mungkin perlu dihapus dan diinstal ulang supaya nama dan ikonnya berganti. Pastikan tidak ada transaksi yang menunggu dikirim sebelum menghapusnya.
+- **Kembalikan ke bawaan** menghapus semua pengaturan identitas, tetapi tidak menyentuh data dan logo toko.
+- Pratinjau tautan di WhatsApp atau media sosial memakai teks di `index.html`, jadi tidak ikut berganti.
 
 ## Analitik
 

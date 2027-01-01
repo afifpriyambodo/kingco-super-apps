@@ -31,7 +31,7 @@ window.Data = (() => {
   ];
   const PERAN = { pemilik: 'u-owner', manajer: 'u-manajer', kasir: 'u-kasir', staf: 'u-staf' };
 
-  const B = { outlets: [], products: {}, stok: {}, exp: {}, tx: [], shifts: {}, agg: new Map(), impor: [], costs: {}, staff: {}, att: {}, reviews: {}, targets: {}, bayaran: {}, kasbon: {}, slip: [], potong: [], undangan: [], foto: {}, users: {} };
+  const B = { outlets: [], products: {}, stok: {}, exp: {}, tx: [], shifts: {}, agg: new Map(), impor: [], costs: {}, staff: {}, att: {}, reviews: {}, targets: {}, bayaran: {}, kasbon: {}, slip: [], logo: {}, ident: null, potong: [], undangan: [], foto: {}, users: {} };
   let peran = 'pemilik', ver = 0, simpan = null, qr = null;
   const saya = () => ({ id: PERAN[peran], ...B.users[PERAN[peran]] }), bos = () => peran === 'pemilik' || peran === 'manajer';
   const stok = (o, p) => B.stok[o + '|' + p] ??= { o, p, s: 0, h: false }, geser = (o, p, q) => { const x = stok(o, p); x.s = bulat(x.s + q); return x; };
@@ -65,7 +65,7 @@ window.Data = (() => {
     for (const [i, nama, role, outlet, active = true] of [['u-owner', 'Owner Kingco', 'pemilik', null], ['u-manajer', 'Bayu Pratama', 'manajer', 'kingcow'], ['u-kasir', 'Siti Rahma', 'kasir', 'asrori1'], ['u-kasir2', 'Rina Marlina', 'kasir', 'kingcow'], ['u-kasir3', 'Dewi Lestari', 'kasir', 'asrori2'], ['u-kasir4', 'Fitri Handayani', 'kasir', 'kingfish'], ['u-kasir5', 'Nadia Putri', 'kasir', 'suka'], ['u-staf', 'Agus Salim', 'staf', 'asrori1'], ['u-lama', 'Wawan Setiadi', 'kasir', 'kingfish', false]])
       B.users[i] = { name: nama, email: nama.toLowerCase().split(' ')[0] + '@contoh.id', role, outlet, active };
     B.undangan.push({ email: 'tari@contoh.id', name: 'Tari Anggraini', role: 'kasir', outlet: 'suka', code: 'DEMO12345A', exp: new Date(+kini + 5 * 864e5).toISOString() });
-    TOKO.forEach((t, i) => { B.outlets.push({ id: t.id, name: t.name, off: false, about: t.jual, hours: t.id === 'suka' ? '09.00–22.00, setiap hari' : '08.00–20.30, setiap hari', wa: '', maps: '', publik: t.id !== 'suka', address: t.id === 'suka' ? '' : 'Jl. Contoh No. ' + (i * 7 + 5), phone: '0812 0000 000' + (i + 1), note: 'Terima kasih sudah berbelanja', disc: 5, tz: 'Asia/Jakarta', lat: t.lokasi ? -6.2 - i / 100 : null, lng: t.lokasi ? 106.8 + i / 100 : null, radius: 100, qris: t.qris }); B.targets[t.id] = { v: t.target }; });
+    TOKO.forEach((t, i) => { B.outlets.push({ id: t.id, name: t.name, off: false, about: t.jual, hours: t.id === 'suka' ? '09.00–22.00, setiap hari' : '08.00–20.30, setiap hari', wa: '', maps: '', publik: t.id !== 'suka', address: t.id === 'suka' ? '' : 'Jl. Contoh No. ' + (i * 7 + 5), phone: '0812 0000 000' + (i + 1), note: 'Terima kasih sudah berbelanja', disc: 5, logo: null, logoStruk: true, tz: 'Asia/Jakarta', lat: t.lokasi ? -6.2 - i / 100 : null, lng: t.lokasi ? 106.8 + i / 100 : null, radius: 100, qris: t.qris }); B.targets[t.id] = { v: t.target }; });
     const milik = {}; let no = 0;
     for (const rak in RAK) for (const [name, unit, buy, sell, cover, bobot, kali] of RAK[rak]) {
       const p = 'p' + ++no; B.products[p] = { name, unit, buy, sell, code: '899100' + String(no).padStart(4, '0'), lead: 2, cover, off: false };
@@ -169,7 +169,12 @@ window.Data = (() => {
   }
   const RPC = {
     analitik(p, h) { h?.(analitik(p)); },
-    tambah_toko({ p }) { let id = p.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'toko', n = 1; const d = id; while (B.outlets.some(o => o.id === id)) id = d + ++n; B.outlets.push({ id, off: false, tz: 'Asia/Jakarta' }); SIMPAN.outlets(id, p); },
+    tambah_toko({ p }, h) { let id = p.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'toko', n = 1; const d = id; while (B.outlets.some(o => o.id === id)) id = d + ++n; B.outlets.push({ id, off: false, tz: 'Asia/Jakarta', logo: null, logoStruk: true }); SIMPAN.outlets(id, p); h?.(id); },
+    simpan_logo({ p_outlet, p_img, p_struk }) { const o = B.outlets.find(x => x.id === p_outlet); if (p_img) { o.logo = 'v' + uid(); B.logo[o.logo] = p_img; } else o.logo = null; o.logoStruk = p_struk; },
+    logo_toko({ p_ver }, h) { h?.(Object.fromEntries(p_ver.map(v => [v, B.logo[v]]))); },
+    identitas(p, h) { h?.(B.ident || { ver: '' }); },
+    simpan_identitas({ p }) { const N = { name: 'nama', company: 'usaha', tagline: 'kalimat', show_name: 'tampilNama', logo: 'logo', icon: 'ikon', color: 'warna', accent: 'aksen', headline: 'judul', intro: 'pembuka', whatsapp: 'wa', email: 'email', instagram: 'ig' }; B.ident = { ...B.ident, ...Object.fromEntries(Object.entries(p).map(([k, v]) => [N[k], v])), ver: uid() }; },
+    reset_identitas() { B.ident = null; },
     hapus_toko({ p_id }, h) { const o = B.outlets.find(x => x.id === p_id), pakai = L => L.some(x => (x.outlet || x.outlet_id || x.o) === p_id); if (B.outlets.filter(x => !x.off).length < 2) return 'Harus ada minimal satu toko yang buka.'; if (Object.values(B.shifts).some(s => s.outlet === p_id && !s.end)) return 'Masih ada shift yang buka di toko ini. Tutup shiftnya dulu.';
       if (pakai(Object.values(B.staff)) || pakai(Object.values(B.users).filter(u => u.active))) return 'Masih ada pegawai atau pengguna aktif di toko ini. Pindahkan atau nonaktifkan dulu.'; B.undangan = B.undangan.filter(u => u.outlet !== p_id);
       if ([B.shifts, B.costs, B.users, B.stok].some(O => pakai(Object.values(O))) || pakai(B.impor) || pakai(B.slip)) { o.off = true; o.publik = false; h?.('ditutup'); } else { B.outlets = B.outlets.filter(x => x !== o); delete B.targets[p_id]; h?.('dihapus'); } },
